@@ -45,12 +45,13 @@
         <thead><tr><th>#</th><th>project</th><th>what</th><th>year</th></tr></thead>
         <tbody>
           <tr><td>01</td><td><a href="#attendtrack">AttendTrack</a></td><td>university attendance system · team · used at FER</td><td>2025/26</td></tr>
-          <tr><td>02</td><td><a href="#euscan">EUScan</a></td><td>EU compliance scanner · SaaS</td><td>2026</td></tr>
+          <tr><td>02</td><td><a href="#margo">Margo</a></td><td>supplier price tracking from e-invoices · solo · prototype</td><td>2026</td></tr>
           <tr><td>03</td><td><a href="#nomad">Nomad</a></td><td>trip planner · bachelor's thesis</td><td>2024/25</td></tr>
-          <tr><td>04</td><td><a href="#smen">SMEN</a></td><td>student mentoring platform · Projekt R · for KING ICT</td><td>2024/25</td></tr>
-          <tr><td>05</td><td><a href="#ticketswap">TicketSwap</a></td><td>ticket swapping with chain trades · Software Engineering course · team of 7</td><td>2024</td></tr>
-          <tr><td>06</td><td><a href="#alumna">Alumna</a></td><td>exam-prep school website · client · live</td><td>2026</td></tr>
-          <tr><td>07</td><td><a href="#small">Court booking, Margo, Focus Tide, Vestors</a></td><td>smaller projects</td><td>2026</td></tr>
+          <tr><td>04</td><td><a href="#euscan">EUScan</a></td><td>EU compliance scanner · built with coding agents</td><td>2026</td></tr>
+          <tr><td>05</td><td><a href="#smen">SMEN</a></td><td>student mentoring platform · Projekt R · for KING ICT</td><td>2024/25</td></tr>
+          <tr><td>06</td><td><a href="#ticketswap">TicketSwap</a></td><td>ticket swapping with chain trades · Software Engineering course · team of 7</td><td>2024</td></tr>
+          <tr><td>07</td><td><a href="#alumna">Alumna</a></td><td>exam-prep school website · client · live</td><td>2026</td></tr>
+          <tr><td>08</td><td><a href="#small">Court booking, Focus Tide, Vestors</a></td><td>smaller projects</td><td>2026</td></tr>
         </tbody>
       </table>
 
@@ -82,23 +83,25 @@
         </div>
       </article>
 
-      <article id="euscan" class="project">
+      <article id="margo" class="project">
         <header>
           <span class="num">02</span>
           <div>
-            <h3>EUScan</h3>
-            <p class="sub">Checks a company's website against EU rules and shows what to fix. Solo, 2026.</p>
+            <h3>Margo</h3>
+            <p class="sub">Tracks what a restaurant's suppliers charge, straight from their e-invoices. Solo, 2026, working prototype.</p>
           </div>
         </header>
         <div class="body single">
           <div class="text">
-            <p>EUScan crawls a site with Playwright and checks it against three EU rulebooks: accessibility (axe-core), AI transparency and product information. Every finding points to the exact element in the code, comes with a suggested fix that has been checked, and is re-tested on a schedule.</p>
+            <p>Since 2026, VAT-registered businesses in Croatia send each other invoices as structured e-invoices (eRačun, UBL 2.1). That means a restaurant's whole purchase history is already machine-readable, but nobody looks at it. Margo reads those invoices, keeps a price history per supplier and product, and flags the quiet price increases, with what each one costs per month.</p>
             <ul>
-              <li>pnpm monorepo with separate product and prospecting databases</li>
-              <li>A rules engine whose legal references were reviewed by a person, plus a CI check that stops the product from claiming more than the rules support</li>
-              <li>Strict TypeScript, Vitest, Docker, deployed on Railway</li>
+              <li>Parser for UBL 2.1 with the Croatian CIUS rules, tested against official samples (document types, pass-through charges, units)</li>
+              <li>Price-change detection, an HTML report and a weekly email digest of new findings</li>
+              <li>Hosted mode for several locations: signed links instead of accounts, encrypted credentials stored only with written consent, data deleted 30 days after a location is deactivated</li>
+              <li>80 pytest tests; Docker, deployed on Fly.io</li>
             </ul>
-            <p class="stack">TypeScript · Node.js · Playwright · axe-core · PostgreSQL · Prisma · Docker · Railway</p>
+            <p>Next step is pilots with restaurants.</p>
+            <p class="stack">Python · SQLite · pytest · Docker · Fly.io · Claude Code</p>
           </div>
         </div>
       </article>
@@ -131,9 +134,31 @@
         </div>
       </article>
 
-      <article id="smen" class="project">
+      <article id="euscan" class="project">
         <header>
           <span class="num">04</span>
+          <div>
+            <h3>EUScan</h3>
+            <p class="sub">Checks a company's website against EU rules and shows what to fix. Solo, 2026, built by directing coding agents.</p>
+          </div>
+        </header>
+        <div class="body single">
+          <div class="text">
+            <p>EUScan crawls a site with Playwright and checks it against three EU rulebooks: accessibility (axe-core), AI transparency and product information. Every finding points to the exact element in the code, comes with a suggested fix, and is re-tested on a schedule.</p>
+            <p>This one was an experiment in building with agents. I set up the spec, the phases and the rules the agents had to follow, and Claude Code wrote the code phase by phase: about 20k lines of TypeScript in three days. Every judgement call an agent made went into a decisions log, so the next phase didn't have to work it out again.</p>
+            <ul>
+              <li>pnpm monorepo with separate product and prospecting databases</li>
+              <li>Legal references can only be marked reviewed by a person, and a CI check stops the product from claiming more than the rules support</li>
+              <li>Strict TypeScript, Vitest, Docker</li>
+            </ul>
+            <p class="stack">TypeScript · Node.js · Playwright · axe-core · PostgreSQL · Prisma · Docker · Claude Code</p>
+          </div>
+        </div>
+      </article>
+
+      <article id="smen" class="project">
+        <header>
+          <span class="num">05</span>
           <div>
             <h3>SMEN</h3>
             <p class="sub">A mentoring platform for students: topics, workshops, mentor applications. Built for KING ICT as part of a collaboration, for Projekt R, the mentored project in the first semester of my final bachelor year. Team project, 2024/25.</p>
@@ -172,7 +197,7 @@
 
       <article id="ticketswap" class="project">
         <header>
-          <span class="num">05</span>
+          <span class="num">06</span>
           <div>
             <h3>TicketSwap</h3>
             <p class="sub">A platform for swapping event tickets. Team project for the Software Engineering course, 2024, 7 people; I worked on the backend.</p>
@@ -193,7 +218,7 @@
 
       <article id="alumna" class="project">
         <header>
-          <span class="num">06</span>
+          <span class="num">07</span>
           <div>
             <h3>Alumna</h3>
             <p class="sub">Website and sign-up flow for a state-exam prep school in Vinkovci. Client project, live, 2026.</p>
@@ -219,7 +244,7 @@
 
       <article id="small" class="project">
         <header>
-          <span class="num">07</span>
+          <span class="num">08</span>
           <div>
             <h3>Smaller things</h3>
             <p class="sub">Side and course projects, roughly in order of size.</p>
@@ -227,7 +252,6 @@
         </header>
         <dl class="smalls">
           <div><dt>Court booking</dt><dd>Book sports courts and find people to fill the missing spots in a football or basketball game. Pair project for the Information Systems course in my master's. <i>MEng · pair project</i></dd></div>
-          <div><dt>Margo</dt><dd>Reads Croatian e-invoices (eRačun, UBL XML), tracks what each supplier charges over time and flags quiet price increases. <i>Python</i></dd></div>
           <div><dt>Focus Tide</dt><dd>A Pomodoro timer where finished sessions grow a pixel-art aquarium. XP and streaks are calculated in background jobs. <i>Rails · Hotwire · Sidekiq · Canvas</i></dd></div>
           <div><dt>Vestors</dt><dd>A fake stock market for NBA players, with a ticker tape, sparklines, portfolios and a leaderboard. <i>Next.js · Drizzle · Supabase</i></dd></div>
         </dl>
@@ -241,16 +265,16 @@
           <h3>Infinum, Zagreb</h3>
           <p class="when">Software Engineer, Rails team · Aug 2024 – now</p>
         </div>
-        <p>I work on the backend of a large enterprise Rails platform for an international client: a monolith with 80k+ lines of code, 100+ gems, several connected apps and integrations with a number of external systems. The kind of work I do there:</p>
+        <p>I work on the backend of several connected Rails apps for a large international client, alongside my studies. Over two years that's been 300+ merged pull requests. I can't go into client details, but the kind of work looks like this:</p>
         <ul>
-          <li>Security improvements and hardening</li>
-          <li>Data anonymisation and data-privacy work</li>
-          <li>Database performance: indexing, query tuning, cleaning up N+1 queries</li>
-          <li>Large refactors and framework upgrades</li>
-          <li>Containerisation and infrastructure changes</li>
+          <li><b>Changing things safely on live apps.</b> Replacing an all-powerful admin role with a narrower one in six steps, each deployable and reversible on its own; renaming a core table without losing history; framework upgrades up to Rails 8.1.</li>
+          <li><b>Keeping systems in sync.</b> Two-way, asynchronous integrations between our apps and the client's external platforms: retries, telling "the other side is down" apart from "the record doesn't exist", alerts only when failures add up, and feature flags so the client can roll back without a deploy.</li>
+          <li><b>Data privacy.</b> Tooling that makes personal-data-free copies of production for test environments, down to rewriting personal data inside JSON audit history with SQL.</li>
+          <li><b>Security.</b> Locking test environments to approved networks, removing access when the client deactivates a user, and regular dependency CVE fixes.</li>
+          <li><b>Tools for non-developers.</b> Dashboards that let QA and business users do things that used to need a developer.</li>
         </ul>
-        <p>Inside Infinum I've also worked on AI tooling, including an MCP server for an internal company tool. I've run workshops for the backend team, help maintain internal Ruby gems, and represented Infinum at a student job fair.</p>
-        <p class="stack">Ruby on Rails · PostgreSQL · Sidekiq · RSpec · Docker · AWS · Hotwire</p>
+        <p>Inside Infinum I built an MCP server for Revisor, our internal repository-health tool, at an AI hackathon, and set up the agent rules our team uses across its repos. I've run four workshops for the backend team, maintain the Rails team's onboarding example app, and represented Infinum at a student job fair.</p>
+        <p class="stack">Ruby on Rails · PostgreSQL · Sidekiq · Redis · RSpec · Docker · Hotwire</p>
       </div>
     </section>
 
@@ -311,7 +335,7 @@
     </section>
 
     <section id="writing">
-      <h2><span class="n">§4</span> Writing</h2>
+      <h2><span class="n">§4</span> Writing &amp; talks</h2>
       <a class="paper" href="assets/thesis-nomad.pdf">
         <img src="assets/shots/thesis-page.jpg" alt="A page from the thesis" loading="lazy" />
         <div>
@@ -328,6 +352,15 @@
           <h3>Primjena umjetne inteligencije pri upravljanju projektima</h3>
           <p>How AI changes the everyday tools of project management (WBS, user stories, Gantt, burndown and velocity, status reports, traceability), with worked examples for ChatGPT, GitHub Copilot, Asana, Monday.com and ClickUp. I made all the charts in it with Python.</p>
           <span class="dl">Read the PDF →</span>
+        </div>
+      </a>
+      <a class="paper" href="assets/workshop-agentic-kg.pdf">
+        <img src="assets/shots/kg-slide-14.jpg" alt="A slide from the workshop: entity-matching threshold experiment" loading="lazy" />
+        <div>
+          <p class="when">Workshop · 2026 · in Croatian · slides PDF</p>
+          <h3>Agentna izgradnja grafa znanja</h3>
+          <p>How a team of AI agents turns CSV tables and customer reviews into a knowledge graph for GraphRAG, and where it still needs a human: proposer and critic agents for the schema, approval gates, entity extraction and entity resolution. Built on the DeepLearning.AI × Neo4j course (Google ADK, Neo4j, GPT-4o, Python), plus my own experiment on how strict entity matching has to be: at a 0.5 threshold, 9 of 15 matches were wrong.</p>
+          <span class="dl">See the slides →</span>
         </div>
       </a>
     </section>
