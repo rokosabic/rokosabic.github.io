@@ -66,7 +66,7 @@
         <tbody>
           <tr><td>01</td><td><a href="#attendtrack">AttendTrack</a></td><td>university attendance system · team · used at FER</td><td>2025/26</td></tr>
           <tr><td>02</td><td><a href="#alumna">Alumna</a></td><td>website and marketing for an exam-prep school · client · live</td><td>2026</td></tr>
-          <tr><td>03</td><td><a href="#margo">Margo</a></td><td>supplier price tracking from e-invoices · solo · prototype</td><td>2026</td></tr>
+          <tr><td>03</td><td><a href="#margo">Margo</a></td><td>supplier price tracking from e-invoices · solo · getmargo.eu</td><td>2026</td></tr>
           <tr><td>04</td><td><a href="#nomad">Nomad</a></td><td>trip planner · bachelor's thesis</td><td>2024/25</td></tr>
           <tr><td>05</td><td><a href="#smen">SMEN</a></td><td>student mentoring platform · Projekt R · for KING ICT</td><td>2024/25</td></tr>
           <tr><td>06</td><td><a href="#ticketswap">TicketSwap</a></td><td>ticket swapping with chain trades · Software Engineering course · team of 7</td><td>2024</td></tr>
@@ -126,12 +126,6 @@
             <figure class="phone"><img src="assets/shots/alumna-mobile-pricing.jpg" alt="Mobile pricing" loading="lazy" /></figure>
           </div>
         </div>
-        <div class="posts four">
-          <figure><img src="assets/shots/alumna-post.jpg" alt="Instagram post: sign-ups are open" loading="lazy" /><figcaption>instagram post</figcaption></figure>
-          <figure><img src="assets/shots/alumna-carousel.jpg" alt="Carousel slide: why Alumna" loading="lazy" /><figcaption>carousel</figcaption></figure>
-          <figure><img src="assets/shots/alumna-poster.jpg" alt="A3 poster with prices and QR code" loading="lazy" /><figcaption>A3 poster</figcaption></figure>
-          <figure><img src="assets/shots/alumna-flyer.jpg" alt="A5 flyer" loading="lazy" /><figcaption>A5 flyer</figcaption></figure>
-        </div>
       </article>
 
       <article id="margo" class="project">
@@ -142,7 +136,7 @@
             <p class="sub">Tracks what a restaurant's suppliers charge, straight from their e-invoices. Solo, 2026, working prototype.</p>
           </div>
         </header>
-        <div class="body single">
+        <div class="body">
           <div class="text">
             <p>Since 2026, VAT-registered businesses in Croatia send each other invoices as structured e-invoices (eRačun, UBL 2.1). That means a restaurant's whole purchase history is already machine-readable, but nobody looks at it. Margo reads those invoices, keeps a price history per supplier and product, and flags the quiet price increases, with what each one costs per month.</p>
             <ul>
@@ -151,13 +145,14 @@
               <li>Hosted mode for several locations: signed links instead of accounts, encrypted credentials stored only with written consent, data deleted 30 days after a location is deactivated</li>
               <li>80 pytest tests; Docker, deployed on Fly.io</li>
             </ul>
-            <p>Next step is pilots with restaurants. For that I also made the brand and the first launch posts for Instagram, Facebook, LinkedIn and TikTok.</p>
-            <p class="stack">Python · SQLite · pytest · Docker · Fly.io · Claude Code</p>
+            <p>Next step is pilots with restaurants. The landing page and a 40-second replay of six months at a demo tavern are live at <a href="https://getmargo.eu">getmargo.eu</a>.</p>
+            <p class="stack">Python · FastAPI · SQLite · pytest · Docker · Fly.io · <a href="https://getmargo.eu">getmargo.eu ↗</a></p>
           </div>
-        </div>
-        <div class="posts">
-          <figure><img src="assets/shots/margo-post-1.jpg" alt="Launch post: suppliers quietly raise prices" loading="lazy" /><figcaption>launch post</figcaption></figure>
-          <figure><img src="assets/shots/margo-post-3.jpg" alt="Post with an example price increase" loading="lazy" /><figcaption>example finding</figcaption></figure>
+          <div class="media">
+            <figure class="wide"><img src="assets/shots/margo-hero.jpg" alt="Margo landing page" loading="lazy" /><figcaption>landing page</figcaption></figure>
+            <figure><img src="assets/shots/margo-replay.jpg" alt="Demo replay, week by week" loading="lazy" /><figcaption>demo: invoices arrive week by week</figcaption></figure>
+            <figure><img src="assets/shots/margo-report.jpg" alt="Report after six months" loading="lazy" /><figcaption>report after six months</figcaption></figure>
+          </div>
         </div>
       </article>
 
