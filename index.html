@@ -27,11 +27,11 @@
 
     <section class="intro">
       <p class="hello">Hi, I'm Roko.</p>
-      <p>I write Rails for a living at <a href="https://infinum.com">Infinum</a> and I'm in the last year of a Software Engineering master's at FER in Zagreb. Most of my time goes into backends: databases, data privacy, security and keeping big codebases healthy.</p>
-      <p>Next, I want to move towards <b>AI engineering</b>: building products and tooling on top of LLMs, agents and MCP. I already do some of that at work and in side projects, and I'd like it to be my main job.</p>
+      <p>I spent two years writing Rails at <a href="https://infinum.com">Infinum</a> and I'm in the last year of a Software Engineering master's at FER in Zagreb. Most of my time has gone into backends: databases, data privacy, security and keeping big codebases healthy.</p>
+      <p>Next, I want to move towards <b>AI engineering</b>: building products and tooling on top of LLMs, agents and MCP. I did some of that at Infinum and do more in side projects, and I'd like it to be my main job.</p>
       <p>This page collects the projects I'm proud of, from university team projects to things real people use.</p>
       <ul class="now">
-        <li><span>now</span>backend work on a large Rails platform at Infinum</li>
+        <li><span>now</span>looking for an AI or full-stack engineering role in Zagreb</li>
         <li><span>next</span>AI engineering: LLM products, agents, MCP tooling</li>
         <li><span>studying</span>MEng, Software Engineering &amp; Information Systems, FER (2025–2027)</li>
         <li><span>off-screen</span>basketball, running</li>
@@ -47,7 +47,7 @@
           <tr><td>01</td><td><a href="#attendtrack">AttendTrack</a></td><td>university attendance system · team · used at FER</td><td>2025/26</td></tr>
           <tr><td>02</td><td><a href="#margo">Margo</a></td><td>supplier price tracking from e-invoices · solo · prototype</td><td>2026</td></tr>
           <tr><td>03</td><td><a href="#nomad">Nomad</a></td><td>trip planner · bachelor's thesis</td><td>2024/25</td></tr>
-          <tr><td>04</td><td><a href="#euscan">EUScan</a></td><td>EU compliance scanner · built with coding agents</td><td>2026</td></tr>
+          <tr><td>04</td><td><a href="#javko">Javko</a></td><td>voice AI receptionist for Croatian businesses · solo</td><td>2026</td></tr>
           <tr><td>05</td><td><a href="#smen">SMEN</a></td><td>student mentoring platform · Projekt R · for KING ICT</td><td>2024/25</td></tr>
           <tr><td>06</td><td><a href="#ticketswap">TicketSwap</a></td><td>ticket swapping with chain trades · Software Engineering course · team of 7</td><td>2024</td></tr>
           <tr><td>07</td><td><a href="#alumna">Alumna</a></td><td>exam-prep school website · client · live</td><td>2026</td></tr>
@@ -134,24 +134,19 @@
         </div>
       </article>
 
-      <article id="euscan" class="project">
+      <article id="javko" class="project">
         <header>
           <span class="num">04</span>
           <div>
-            <h3>EUScan</h3>
-            <p class="sub">Checks a company's website against EU rules and shows what to fix. Solo, 2026, built by directing coding agents.</p>
+            <h3>Javko</h3>
+            <p class="sub">A voice AI receptionist that answers the phone for Croatian small businesses. Solo, 2026.</p>
           </div>
         </header>
         <div class="body single">
           <div class="text">
-            <p>EUScan crawls a site with Playwright and checks it against three EU rulebooks: accessibility (axe-core), AI transparency and product information. Every finding points to the exact element in the code, comes with a suggested fix, and is re-tested on a schedule.</p>
-            <p>This one was an experiment in building with agents. I set up the spec, the phases and the rules the agents had to follow, and Claude Code wrote the code phase by phase: about 20k lines of TypeScript in three days. Every judgement call an agent made went into a decisions log, so the next phase didn't have to work it out again.</p>
-            <ul>
-              <li>pnpm monorepo with separate product and prospecting databases</li>
-              <li>Legal references can only be marked reviewed by a person, and a CI check stops the product from claiming more than the rules support</li>
-              <li>Strict TypeScript, Vitest, Docker</li>
-            </ul>
-            <p class="stack">TypeScript · Node.js · Playwright · axe-core · PostgreSQL · Prisma · Docker · Claude Code</p>
+            <p>Hairdressers, mechanics and physios work with their hands and miss calls, and a missed call is a missed booking. Javko answers in Croatian under the business's name, books appointments, answers common questions from the business's own data and passes anything it isn't sure about to a person.</p>
+            <p>The pipeline: an Infobip phone number streams the call to speech-to-text, an LLM runs the conversation and calls backend tools, and text-to-speech speaks the answer back. The rule I cared about most: the model never decides times or prices itself. It only learns them by calling tools such as checking availability or booking, and when it isn't sure it says someone will call back instead of guessing.</p>
+            <p class="stack">Infobip · speech-to-text · LLM tool calling · text-to-speech</p>
           </div>
         </div>
       </article>
@@ -263,9 +258,9 @@
       <div class="job">
         <div class="job-head">
           <h3>Infinum, Zagreb</h3>
-          <p class="when">Software Engineer, Rails team · Aug 2024 – now</p>
+          <p class="when">Software Engineer, Rails team · Aug 2024 – Dec 2026</p>
         </div>
-        <p>I work on the backend of several connected Rails apps for a large international client, alongside my studies. Over two years that's been 300+ merged pull requests. I can't go into client details, but the kind of work looks like this:</p>
+        <p>I worked on the backend of several connected Rails apps for a large international client, alongside my studies. Over two years that was 300+ merged pull requests. I can't go into client details, but the kind of work looked like this:</p>
         <ul>
           <li><b>Changing things safely on live apps.</b> Replacing an all-powerful admin role with a narrower one in six steps, each deployable and reversible on its own; renaming a core table without losing history; framework upgrades up to Rails 8.1.</li>
           <li><b>Keeping systems in sync.</b> Two-way, asynchronous integrations between our apps and the client's external platforms: retries, telling "the other side is down" apart from "the record doesn't exist", alerts only when failures add up, and feature flags so the client can roll back without a deploy.</li>
@@ -273,7 +268,7 @@
           <li><b>Security.</b> Locking test environments to approved networks, removing access when the client deactivates a user, and regular dependency CVE fixes.</li>
           <li><b>Tools for non-developers.</b> Dashboards that let QA and business users do things that used to need a developer.</li>
         </ul>
-        <p>Inside Infinum I built an MCP server for Revisor, our internal repository-health tool, at an AI hackathon, and set up the agent rules our team uses across its repos. I've run four workshops for the backend team, maintain the Rails team's onboarding example app, and represented Infinum at a student job fair.</p>
+        <p>Inside Infinum I built an MCP server for Revisor, our internal repository-health tool, at an AI hackathon, and set up the agent rules our team uses across its repos. I ran four workshops for the backend team, maintained the Rails team's onboarding example app, and represented Infinum at a student job fair.</p>
         <p class="stack">Ruby on Rails · PostgreSQL · Sidekiq · Redis · RSpec · Docker · Hotwire</p>
       </div>
     </section>
@@ -367,7 +362,7 @@
 
     <footer id="contact">
       <p>Want to talk? <a href="mailto:roko.sabic@gmail.com">roko.sabic@gmail.com</a> · <a href="https://linkedin.com/in/rokosabic">LinkedIn</a> · <a href="https://github.com/rokosabic">GitHub</a></p>
-      <p class="tiny">Hand-written HTML and CSS, no framework. Updated November 2026.</p>
+      <p class="tiny">Hand-written HTML and CSS, no framework. Updated December 2026.</p>
     </footer>
   </div>
 
