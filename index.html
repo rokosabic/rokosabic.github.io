@@ -3,7 +3,6 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="robots" content="noindex, nofollow" />
   <title>Roko Šabić</title>
   <meta name="description" content="Roko Šabić, software engineer in Zagreb. Projects, work and writing." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -16,8 +15,8 @@
     <header class="top">
       <a href="#" class="name">roko šabić</a>
       <nav>
-        <a href="#projects">projects</a>
         <a href="#work">work</a>
+        <a href="#projects">projects</a>
         <a href="#education">education</a>
         <a href="#writing">writing</a>
         <a href="#contact">contact</a>
@@ -33,24 +32,44 @@
       <ul class="now">
         <li><span>now</span>looking for an AI or full-stack engineering role in Zagreb</li>
         <li><span>next</span>AI engineering: LLM products, agents, MCP tooling</li>
+        <li><span>building</span>a bigger AI product of my own, more on that soon</li>
         <li><span>studying</span>MEng, Software Engineering &amp; Information Systems, FER (2025–2027)</li>
         <li><span>off-screen</span>basketball, running</li>
       </ul>
     </section>
 
+    <section id="work">
+      <h2><span class="n">§1</span> Work</h2>
+      <div class="job">
+        <div class="job-head">
+          <h3>Infinum, Zagreb</h3>
+          <p class="when">Software Engineer, Rails team · Aug 2024 – Dec 2026</p>
+        </div>
+        <p>I worked on the backend of several connected Rails apps for a large international client, alongside my studies. Over two years that was 300+ merged pull requests. I can't go into client details, but the kind of work looked like this:</p>
+        <ul>
+          <li><b>Changing things safely on live apps.</b> Replacing an all-powerful admin role with a narrower one in six steps, each deployable and reversible on its own; renaming a core table without losing history; framework upgrades up to Rails 8.1.</li>
+          <li><b>Keeping systems in sync.</b> Two-way, asynchronous integrations between our apps and the client's external platforms: retries, telling "the other side is down" apart from "the record doesn't exist", alerts only when failures add up, and feature flags so the client can roll back without a deploy.</li>
+          <li><b>Data privacy.</b> Tooling that makes personal-data-free copies of production for test environments, down to rewriting personal data inside JSON audit history with SQL.</li>
+          <li><b>Security.</b> Locking test environments to approved networks, removing access when the client deactivates a user, and regular dependency CVE fixes.</li>
+          <li><b>Tools for non-developers.</b> Dashboards that let QA and business users do things that used to need a developer.</li>
+        </ul>
+        <p>Inside Infinum I built an MCP server for Revisor, our internal repository-health tool, at an AI hackathon, and set up the agent rules our team uses across its repos. I ran four workshops for the backend team, maintained the Rails team's onboarding example app, and represented Infinum at a student job fair.</p>
+        <p class="stack">Ruby on Rails · PostgreSQL · Sidekiq · Redis · RSpec · Docker · Hotwire</p>
+      </div>
+    </section>
+
     <section id="projects">
-      <h2><span class="n">§1</span> Projects <small>ordered by how much there is under the hood</small></h2>
+      <h2><span class="n">§2</span> Projects <small>things people use first, then university projects</small></h2>
 
       <table class="index">
         <thead><tr><th>#</th><th>project</th><th>what</th><th>year</th></tr></thead>
         <tbody>
           <tr><td>01</td><td><a href="#attendtrack">AttendTrack</a></td><td>university attendance system · team · used at FER</td><td>2025/26</td></tr>
-          <tr><td>02</td><td><a href="#margo">Margo</a></td><td>supplier price tracking from e-invoices · solo · prototype</td><td>2026</td></tr>
-          <tr><td>03</td><td><a href="#nomad">Nomad</a></td><td>trip planner · bachelor's thesis</td><td>2024/25</td></tr>
-          <tr><td>04</td><td><a href="#smen">SMEN</a></td><td>student mentoring platform · Projekt R · for KING ICT</td><td>2024/25</td></tr>
-          <tr><td>05</td><td><a href="#ticketswap">TicketSwap</a></td><td>ticket swapping with chain trades · Software Engineering course · team of 7</td><td>2024</td></tr>
-          <tr><td>06</td><td><a href="#alumna">Alumna</a></td><td>exam-prep school website · client · live</td><td>2026</td></tr>
-          <tr><td>07</td><td><a href="#small">Court booking, Focus Tide, Vestors</a></td><td>smaller projects</td><td>2026</td></tr>
+          <tr><td>02</td><td><a href="#alumna">Alumna</a></td><td>website and marketing for an exam-prep school · client · live</td><td>2026</td></tr>
+          <tr><td>03</td><td><a href="#margo">Margo</a></td><td>supplier price tracking from e-invoices · solo · prototype</td><td>2026</td></tr>
+          <tr><td>04</td><td><a href="#nomad">Nomad</a></td><td>trip planner · bachelor's thesis</td><td>2024/25</td></tr>
+          <tr><td>05</td><td><a href="#smen">SMEN</a></td><td>student mentoring platform · Projekt R · for KING ICT</td><td>2024/25</td></tr>
+          <tr><td>06</td><td><a href="#ticketswap">TicketSwap</a></td><td>ticket swapping with chain trades · Software Engineering course · team of 7</td><td>2024</td></tr>
         </tbody>
       </table>
 
@@ -82,9 +101,42 @@
         </div>
       </article>
 
-      <article id="margo" class="project">
+      <article id="alumna" class="project">
         <header>
           <span class="num">02</span>
+          <div>
+            <h3>Alumna</h3>
+            <p class="sub">Website, sign-up flow and marketing for a state-exam prep school in Vinkovci. Client project, live, 2026.</p>
+          </div>
+        </header>
+        <div class="body">
+          <div class="text">
+            <p>A small business needed students to sign up, and the owners needed to see who did without logging into anything technical. Sign-ups are validated, saved in Supabase, copied to a Google Sheet the owners already use, and trigger a confirmation email from the school's own domain.</p>
+            <ul>
+              <li>Per-subject pricing, two course cycles, FAQ, live countdown to the exam</li>
+              <li>Mobile-first, since most visitors are high-school students on phones</li>
+              <li>SEO, sitemap, OG images, and a daily cron so the free-tier database never pauses</li>
+            </ul>
+            <p>I also do their marketing: one small design system shared by the site, the Instagram and Facebook posts, a pricing carousel, an A3 poster and an A5 flyer.</p>
+            <p class="stack">Next.js 16 · React 19 · Supabase · Google Sheets API · Resend · Vercel · <a href="https://alumna-vk.com">alumna-vk.com ↗</a></p>
+          </div>
+          <div class="media alumna">
+            <figure class="wide"><img src="assets/shots/alumna-hero.jpg" alt="Alumna home page" loading="lazy" /><figcaption>home page with the countdown to the exam</figcaption></figure>
+            <figure class="phone"><img src="assets/shots/alumna-mobile.jpg" alt="Mobile home page" loading="lazy" /></figure>
+            <figure class="phone"><img src="assets/shots/alumna-mobile-pricing.jpg" alt="Mobile pricing" loading="lazy" /></figure>
+          </div>
+        </div>
+        <div class="posts four">
+          <figure><img src="assets/shots/alumna-post.jpg" alt="Instagram post: sign-ups are open" loading="lazy" /><figcaption>instagram post</figcaption></figure>
+          <figure><img src="assets/shots/alumna-carousel.jpg" alt="Carousel slide: why Alumna" loading="lazy" /><figcaption>carousel</figcaption></figure>
+          <figure><img src="assets/shots/alumna-poster.jpg" alt="A3 poster with prices and QR code" loading="lazy" /><figcaption>A3 poster</figcaption></figure>
+          <figure><img src="assets/shots/alumna-flyer.jpg" alt="A5 flyer" loading="lazy" /><figcaption>A5 flyer</figcaption></figure>
+        </div>
+      </article>
+
+      <article id="margo" class="project">
+        <header>
+          <span class="num">03</span>
           <div>
             <h3>Margo</h3>
             <p class="sub">Tracks what a restaurant's suppliers charge, straight from their e-invoices. Solo, 2026, working prototype.</p>
@@ -99,15 +151,19 @@
               <li>Hosted mode for several locations: signed links instead of accounts, encrypted credentials stored only with written consent, data deleted 30 days after a location is deactivated</li>
               <li>80 pytest tests; Docker, deployed on Fly.io</li>
             </ul>
-            <p>Next step is pilots with restaurants.</p>
+            <p>Next step is pilots with restaurants. For that I also made the brand and the first launch posts for Instagram, Facebook, LinkedIn and TikTok.</p>
             <p class="stack">Python · SQLite · pytest · Docker · Fly.io · Claude Code</p>
           </div>
+        </div>
+        <div class="posts">
+          <figure><img src="assets/shots/margo-post-1.jpg" alt="Launch post: suppliers quietly raise prices" loading="lazy" /><figcaption>launch post</figcaption></figure>
+          <figure><img src="assets/shots/margo-post-3.jpg" alt="Post with an example price increase" loading="lazy" /><figcaption>example finding</figcaption></figure>
         </div>
       </article>
 
       <article id="nomad" class="project">
         <header>
-          <span class="num">03</span>
+          <span class="num">04</span>
           <div>
             <h3>Nomad</h3>
             <p class="sub">Trip planner: flights, hotels, budget, attractions, weather and a packing list. Bachelor's thesis, 2024/25.</p>
@@ -136,7 +192,7 @@
 
       <article id="smen" class="project">
         <header>
-          <span class="num">04</span>
+          <span class="num">05</span>
           <div>
             <h3>SMEN</h3>
             <p class="sub">A mentoring platform for students: topics, workshops, mentor applications. Built for KING ICT as part of a collaboration, for Projekt R, the mentored project in the first semester of my final bachelor year. Team project, 2024/25.</p>
@@ -175,7 +231,7 @@
 
       <article id="ticketswap" class="project">
         <header>
-          <span class="num">05</span>
+          <span class="num">06</span>
           <div>
             <h3>TicketSwap</h3>
             <p class="sub">A platform for swapping event tickets. Team project for the Software Engineering course, 2024, 7 people; I worked on the backend.</p>
@@ -194,122 +250,27 @@
         </div>
       </article>
 
-      <article id="alumna" class="project">
-        <header>
-          <span class="num">06</span>
-          <div>
-            <h3>Alumna</h3>
-            <p class="sub">Website and sign-up flow for a state-exam prep school in Vinkovci. Client project, live, 2026.</p>
-          </div>
-        </header>
-        <div class="body">
-          <div class="text">
-            <p>A small business needed students to sign up, and the owners needed to see who did without logging into anything technical. Sign-ups are validated, saved in Supabase, copied to a Google Sheet the owners already use, and trigger a confirmation email from the school's own domain.</p>
-            <ul>
-              <li>Per-subject pricing, two course cycles, FAQ, live countdown to the exam</li>
-              <li>Mobile-first, since most visitors are high-school students on phones</li>
-              <li>SEO, sitemap, OG images, and a daily cron so the free-tier database never pauses</li>
-            </ul>
-            <p class="stack">Next.js 16 · React 19 · Supabase · Google Sheets API · Resend · Vercel · <a href="https://alumna-vk.com">alumna-vk.com ↗</a></p>
-          </div>
-          <div class="media alumna">
-            <figure class="wide"><img src="assets/shots/alumna-pricing.jpg" alt="Pricing section" loading="lazy" /><figcaption>subjects &amp; pricing</figcaption></figure>
-            <figure class="phone"><img src="assets/shots/alumna-mobile.jpg" alt="Mobile hero" loading="lazy" /></figure>
-            <figure class="phone"><img src="assets/shots/alumna-mobile-pricing.jpg" alt="Mobile pricing" loading="lazy" /></figure>
-          </div>
-        </div>
-      </article>
 
-      <article id="small" class="project">
-        <header>
-          <span class="num">07</span>
-          <div>
-            <h3>Smaller things</h3>
-            <p class="sub">Side and course projects, roughly in order of size.</p>
-          </div>
-        </header>
-        <dl class="smalls">
-          <div><dt>Court booking</dt><dd>Book sports courts and find people to fill the missing spots in a football or basketball game. Pair project for the Information Systems course in my master's. <i>MEng · pair project</i></dd></div>
-          <div><dt>Focus Tide</dt><dd>A Pomodoro timer where finished sessions grow a pixel-art aquarium. XP and streaks are calculated in background jobs. <i>Rails · Hotwire · Sidekiq · Canvas</i></dd></div>
-          <div><dt>Vestors</dt><dd>A fake stock market for NBA players, with a ticker tape, sparklines, portfolios and a leaderboard. <i>Next.js · Drizzle · Supabase</i></dd></div>
-        </dl>
-      </article>
     </section>
 
-    <section id="work">
-      <h2><span class="n">§2</span> Work</h2>
-      <div class="job">
-        <div class="job-head">
-          <h3>Infinum, Zagreb</h3>
-          <p class="when">Software Engineer, Rails team · Aug 2024 – Dec 2026</p>
-        </div>
-        <p>I worked on the backend of several connected Rails apps for a large international client, alongside my studies. Over two years that was 300+ merged pull requests. I can't go into client details, but the kind of work looked like this:</p>
-        <ul>
-          <li><b>Changing things safely on live apps.</b> Replacing an all-powerful admin role with a narrower one in six steps, each deployable and reversible on its own; renaming a core table without losing history; framework upgrades up to Rails 8.1.</li>
-          <li><b>Keeping systems in sync.</b> Two-way, asynchronous integrations between our apps and the client's external platforms: retries, telling "the other side is down" apart from "the record doesn't exist", alerts only when failures add up, and feature flags so the client can roll back without a deploy.</li>
-          <li><b>Data privacy.</b> Tooling that makes personal-data-free copies of production for test environments, down to rewriting personal data inside JSON audit history with SQL.</li>
-          <li><b>Security.</b> Locking test environments to approved networks, removing access when the client deactivates a user, and regular dependency CVE fixes.</li>
-          <li><b>Tools for non-developers.</b> Dashboards that let QA and business users do things that used to need a developer.</li>
-        </ul>
-        <p>Inside Infinum I built an MCP server for Revisor, our internal repository-health tool, at an AI hackathon, and set up the agent rules our team uses across its repos. I ran four workshops for the backend team, maintained the Rails team's onboarding example app, and represented Infinum at a student job fair.</p>
-        <p class="stack">Ruby on Rails · PostgreSQL · Sidekiq · Redis · RSpec · Docker · Hotwire</p>
-      </div>
-    </section>
 
     <section id="education">
       <h2><span class="n">§3</span> Education</h2>
-      <div class="degree">
-        <div class="job-head">
+      <div class="edu-grid">
+        <div class="deg">
+          <p class="yrs">2025 – 2027</p>
           <h3>MEng, Computing</h3>
-          <p class="when">FER, University of Zagreb · 2025–2027</p>
+          <p class="school">FER, University of Zagreb · Software Engineering &amp; Information Systems</p>
+          <p class="focus">Final year. Mostly databases and data: advanced databases, database systems and analysis of massive datasets, plus advanced algorithms and information systems.</p>
         </div>
-        <p class="sub">Software Engineering &amp; Information Systems</p>
-        <ul class="courses">
-          <li>Advanced Algorithms and Data Structures</li>
-          <li>Advanced Databases</li>
-          <li>Database Systems</li>
-          <li>Analysis of Massive Datasets</li>
-          <li>Advanced Web Development</li>
-          <li>Information Systems</li>
-          <li>Numerical Mathematics</li>
-          <li>High-speed Communication Networks</li>
-          <li>Software Support for Communication Systems</li>
-          <li>EU Economic and Environmental Policy</li>
-        </ul>
-      </div>
-      <div class="degree">
-        <div class="job-head">
+        <div class="deg">
+          <p class="yrs">2022 – 2025</p>
           <h3>BSc, Computing</h3>
-          <p class="when">FER, University of Zagreb · 2022–2025</p>
+          <p class="school">FER, University of Zagreb</p>
+          <p class="focus">Thesis: <a href="assets/thesis-nomad.pdf">a personalised trip-planning app</a> (Nomad). The courses I still use most: databases, software engineering, design patterns, web development and security.</p>
         </div>
-        <p class="sub">Thesis: <a href="assets/thesis-nomad.pdf">Personalised trip-planning application</a> (Nomad)</p>
-        <ul class="courses">
-          <li>Algorithms and Data Structures</li>
-          <li>Object-Oriented Programming</li>
-          <li>Databases</li>
-          <li>Operating Systems</li>
-          <li>Software Engineering</li>
-          <li>Design Patterns</li>
-          <li>Web Application Development</li>
-          <li>Applied Software Development</li>
-          <li>Parallelism and Concurrency</li>
-          <li>Compilers</li>
-          <li>Introduction to AI</li>
-          <li>Computer Systems Security</li>
-          <li>Computer Architecture</li>
-          <li>Communication Networks</li>
-          <li>Theory of Computing</li>
-          <li>Probability and Statistics</li>
-        </ul>
       </div>
-      <div class="degree">
-        <h3 class="small-h">Languages</h3>
-        <ul class="langs">
-          <li><b>Croatian</b> native</li>
-          <li><b>English</b> fluent, I use it at work every day (Cambridge B2 certificate, back in 8th grade)</li>
-          <li><b>German</b> basic: I can read and follow along, but speaking is a work in progress</li>
-        </ul>
-      </div>
+      <p class="langs-row"><span>languages</span>Croatian, native · English, fluent and used daily at work · German, basic</p>
     </section>
 
     <section id="writing">
@@ -363,7 +324,7 @@
       sync()
     }
     const lb = document.getElementById('lightbox')
-    document.querySelectorAll('.media img').forEach((img) => {
+    document.querySelectorAll('.media img, .posts img').forEach((img) => {
       img.addEventListener('click', () => { lb.querySelector('img').src = img.src; lb.hidden = false })
     })
     lb.onclick = () => { lb.hidden = true }
